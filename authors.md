@@ -10,12 +10,12 @@
 
 Friedman Z, Bellaire T (2026). *erstools: ERS RMarkdown Template and
 Functions to Read, Write, Validate, and Visualize Data*. R package
-version 1.1.2, <https://erstrategies.github.io/erstools/>.
+version 1.2.0, <https://erstrategies.github.io/erstools/>.
 
     @Manual{,
       title = {erstools: ERS RMarkdown Template and Functions to Read, Write, Validate, and Visualize Data},
       author = {Zach Friedman and Tommy Bellaire},
       year = {2026},
-      note = {R package version 1.1.2},
+      note = {R package version 1.2.0},
       url = {https://erstrategies.github.io/erstools/},
     }

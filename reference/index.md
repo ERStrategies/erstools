@@ -17,7 +17,7 @@
 - [`ers_table()`](https://erstrategies.github.io/erstools/reference/ers_table.md)
   : Output your data as a nicely formatted table using the gt package
 - [`ers_template()`](https://erstrategies.github.io/erstools/reference/ers_template.md)
-  : Create a new ERS R Markdown file from a template
+  : Create a new ERS Quarto or R Markdown file from a template
 - [`ers_update_erstools()`](https://erstrategies.github.io/erstools/reference/ers_update_erstools.md)
   : Update the erstools package from GitHub
 - [`ers_write_sharepoint()`](https://erstrategies.github.io/erstools/reference/ers_write_sharepoint.md)
