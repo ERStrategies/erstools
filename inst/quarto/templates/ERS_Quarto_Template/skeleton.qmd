@@ -1,0 +1,62 @@
+---
+title: "ERS Quarto Template"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    embed-resources: true
+execute:
+  echo: true
+---
+
+**NOTE: Every code chunk below starts with `#| eval: false` so that this file renders successfully before you have filled anything in. As you replace the placeholders with your real paths, file names, and data frames, delete the `#| eval: false` line from each chunk you want to actually run.**
+
+# Part 0: Read Libraries and connect to Sharepoint
+
+```{r}
+#| label: load-packages
+#| eval: false
+erstools::ers_load_packages()
+options(scipen = 99) #prevent any numbers from showing up as scientific notation
+```
+
+```{r}
+#| label: connect-sharepoint
+#| eval: false
+#set sharepoint site URL for access to our org-wide files
+orgfiles_site_url <- "https://erstrategies1.sharepoint.com/sites/orgfiles"
+#access sharepoint site URL you may be prompted to sign in here
+orgfiles_site <- get_sharepoint_site(site_url = orgfiles_site_url)
+```
+
+# Part 1: Set your folder path(s) and read in your data
+
+```{r}
+#| label: read-data
+#| eval: false
+raw_data_folder_path <- "PASTE_YOUR_SHAREPOINT_FOLDER_PATH_HERE"
+
+raw_data <- ers_read_clean(folder_path = raw_data_folder_path,
+                   file_name_with_extension = "XXX.XXX")
+```
+
+# Part 2: Validate Data
+
+```{r}
+#| label: validate-columns
+#| eval: false
+ers_column_info(raw_data)
+```
+
+# Part 3: Upload File to Sharepoint
+
+```{r}
+#| label: write-sharepoint
+#| eval: false
+processed_data_folder_path <- "PASTE_YOUR_SHAREPOINT_FOLDER_PATH_HERE"
+
+ers_write_sharepoint(data = XXX,
+                     folder_path = processed_data_folder_path,
+                     file_name_with_extension = "XXX.csv")
+```
