@@ -25,7 +25,8 @@ ers_read_sharepoint <- function(folder_path,
                                 clean_names = "FALSE")
 {
   # Replace '%20' in the file name with spaces to clean the file name
-  file_name_with_extension <- gsub("%20", " ", file_name_with_extension)
+  #file_name_with_extension <- gsub("%20", " ", file_name_with_extension)
+  file_name_with_extension <- utils::URLdecode(file_name_with_extension)
 
   # Clean the folder path and extract the drive name from it if not explicitly provided
   cleaned <- erstools::ers_sharepoint_path_clean(folder_path)
