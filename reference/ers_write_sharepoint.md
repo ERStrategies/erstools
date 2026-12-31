@@ -17,7 +17,8 @@ ers_write_sharepoint(
 
 - data:
 
-  REQUIRED: The data frame, shape file, or ggplot object to be uploaded
+  REQUIRED: The data frame, shape file, ggplot object or path to html
+  object to be uploaded
 
 - folder_path:
 
@@ -26,8 +27,8 @@ ers_write_sharepoint(
 
 - file_name_with_extension:
 
-  REQUIRED: Supported extensions: .csv, .xlsx, .png(ggsave). Example:
-  "student_performance.csv"
+  REQUIRED: Supported extensions: .csv, .xlsx, .png(ggsave), .html.
+  Example: "student_performance.csv"
 
 - drive_name:
 
