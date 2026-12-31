@@ -1,9 +1,9 @@
 #' Write files to sharepoint folders
 #'
 #'
-#' @param data REQUIRED: The data frame, shape file, or ggplot object to be uploaded
+#' @param data REQUIRED: The data frame, shape file, ggplot object or path to html object to be uploaded
 #' @param folder_path REQUIRED: The folder where you want the data to be saved: https://app.tettra.co/teams/ersknowledge/pages/copying-a-folder-path-from-sharepoint-to-use-in-r
-#' @param file_name_with_extension REQUIRED: Supported extensions: .csv, .xlsx, .png(ggsave). Example: "student_performance.csv"
+#' @param file_name_with_extension REQUIRED: Supported extensions: .csv, .xlsx, .png(ggsave), .html. Example: "student_performance.csv"
 #' @param drive_name OPTIONAL: R will detect what drive the file is from (e.g. 'client_work_drive', or 'internal_drive')
 #' @return A message that your file was successfully uploaded.
 #' @export
@@ -75,7 +75,14 @@ ers_write_sharepoint <- function(data,
     writexl::write_xlsx(data, temp_file)
   } else if (file_extension == "png") {
     ggsave(temp_file, plot = data, device = "png")
-  } else {
+  } else if (file_extension == "html") {
+    # For .html, data is the path to an HTML file already saved locally
+    if (!(is.character(data) && length(data) == 1 && file.exists(data))) {
+      stop("For .html files, `data` must be the path to an existing .html file, e.g. \"report.html\"")
+    }
+    file.copy(data, temp_file, overwrite = TRUE)
+  }
+  else {
     stop("Unsupported file type: ", file_extension)
   }
 

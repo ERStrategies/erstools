@@ -16,9 +16,13 @@ import(readxl)
 import(scales)
 import(skimr)
 import(writexl)
-importFrom(data.table,fread)
-importFrom(data.table,fwrite)
+importFrom(data.table,
+  fread,
+  fwrite
+)
 importFrom(ggplot2,ggsave)
 importFrom(janitor,clean_names)
-importFrom(sf,st_read)
-importFrom(sf,st_write)
+importFrom(sf,
+  st_read,
+  st_write
+)
